@@ -53,7 +53,7 @@ Violin, loud, {A3, B3, D4, B3, F#4, none, F#4, none, E4, none}
 | `Length` | The number of notes in each score, where a longer note counts as several. |
 | Score | An instrument, `soft` or `loud`, and its notes (where `none` is a rest). |
 
-To make a note longer, add its length after a colon. For example, `F#4:3` plays `F#4` for the length of 3 notes. To make a note shorter, use a faster tempo and make the other notes longer.
+To make a note longer, add its length after a colon. For example, `F#4:3` plays `F#4` for the length of 3 notes.
 
 ## Project Structure
 
@@ -70,3 +70,11 @@ To make a note longer, add its length after a colon. For example, `F#4:3` plays 
   - [compositions-short.txt](src/main/resources/compositions-short.txt) contains the shortened version of the same 4 compositions.
   - [songs](src/main/resources/songs) contains 51 files, each of which contains a single composition.
 - [src/test/java](src/test/java/dev/davidafshepherd/orchestrasimulator) contains the unit tests.
+
+## Preview
+
+https://github.com/user-attachments/assets/6d71dbe1-eeda-44ab-8390-fc3a2053c9ce
+
+https://github.com/user-attachments/assets/c90623b7-2c56-454b-aed6-9663d9105f32
+
+https://github.com/user-attachments/assets/d2096181-9bde-4c01-9ad5-a0888cd7dabc

@@ -67,7 +67,7 @@ public class MusicSheet implements Composition {
     for (String note : notes) {
       // Split the note from its optional length.
       String[] parts = note.split(":", 2);
-      midiNotes.add(toMidiNote(parts[0]));
+      midiNotes.add(toMidiNote(parts[0].trim()));
 
       // Hold the note for the rest of its length.
       int noteLength = parts.length == 2 ? parseNoteLength(parts[1].trim()) : 1;
@@ -105,14 +105,13 @@ public class MusicSheet implements Composition {
    * @throws IllegalArgumentException if the note is not supported.
    */
   private static int toMidiNote(String noteName) {
-    String trimmedName = noteName.trim();
-    if (trimmedName.equals(REST)) {
+    if (noteName.equals(REST)) {
       return REST_MIDI_NOTE;
     }
 
-    Matcher matcher = NOTE_PATTERN.matcher(trimmedName);
+    Matcher matcher = NOTE_PATTERN.matcher(noteName);
     if (!matcher.matches()) {
-      throw new IllegalArgumentException("Unknown note '" + trimmedName + "'");
+      throw new IllegalArgumentException("Unknown note '" + noteName + "'");
     }
 
     int accidental =
@@ -126,7 +125,7 @@ public class MusicSheet implements Composition {
     int midiNote = octaveStart + semitonesAboveC(matcher.group(1)) + accidental;
 
     if (MAX_MIDI_NOTE < midiNote) {
-      throw new IllegalArgumentException("Note '" + trimmedName + "' is too high");
+      throw new IllegalArgumentException("Note '" + noteName + "' is too high");
     }
 
     return midiNote;

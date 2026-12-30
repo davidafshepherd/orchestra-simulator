@@ -25,7 +25,7 @@ public interface Musician {
   void setSeat(int seat);
 
   /**
-   * Replaces the musician's current score.
+   * Assigns the musician a score.
    *
    * @param notes the MIDI notes to play.
    * @param soft whether to play the notes softly rather than loudly.

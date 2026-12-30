@@ -71,21 +71,22 @@ public class OrchestraSimulator {
   /**
    * Invites as many new musicians as the orchestra needs to play the given compositions.
    *
-   * @param chosenCompositions the compositions to be performed.
+   * @param compositions the compositions to be performed.
    */
-  private void inviteMusicians(List<Composition> chosenCompositions) {
-    Map<Integer, Integer> vacancies = countRequiredMusicians(chosenCompositions);
+  private void inviteMusicians(List<Composition> compositions) {
+    Map<Integer, Integer> vacancies = countRequiredMusicians(compositions);
     Set<Musician> orchestra = conductor.getRegisteredMusicians();
 
     for (Musician musician : orchestra) {
-      vacancies.merge(musician.getInstrumentID(), -1, (currCount, decrement) -> currCount + decrement);
+      int instrumentID = musician.getInstrumentID();
+      vacancies.put(instrumentID, vacancies.getOrDefault(instrumentID, 0) - 1);
     }
 
     for (Musician musician : musicians) {
       int instrumentID = musician.getInstrumentID();
       if (0 < vacancies.getOrDefault(instrumentID, 0) && !orchestra.contains(musician)) {
         conductor.registerMusician(musician);
-        vacancies.merge(instrumentID, -1, (currCount, decrement) -> currCount + decrement);
+        vacancies.put(instrumentID, vacancies.get(instrumentID) - 1);
         System.out.println(musician.getName() + " has been invited to the orchestra.");
       }
     }
@@ -103,9 +104,10 @@ public class OrchestraSimulator {
     for (Composition composition : compositions) {
       Map<Integer, Integer> scoreCounts = new HashMap<>();
       for (MusicScore score : composition.getScores()) {
-        scoreCounts.merge(score.getInstrumentID(), 1, (currCount, increment) -> currCount + increment);
+        int instrumentID = score.getInstrumentID();
+        scoreCounts.put(instrumentID, scoreCounts.getOrDefault(instrumentID, 0) + 1);
       }
-      scoreCounts.forEach((instrumentID, count) -> required.merge(instrumentID, count, (currCount, newCount) -> Math.max(currCount, newCount)));
+      scoreCounts.forEach((instrumentID, count) -> required.put(instrumentID, Math.max(required.getOrDefault(instrumentID, 0), count)));
     }
 
     return required;
@@ -114,11 +116,11 @@ public class OrchestraSimulator {
   /**
    * Performs the given compositions one after another, pausing after each one.
    *
-   * @param chosenCompositions the compositions to perform.
+   * @param compositions the compositions to perform.
    */
-  private void performCompositions(List<Composition> chosenCompositions) {
+  private void performCompositions(List<Composition> compositions) {
     try {
-      for (Composition composition : chosenCompositions) {
+      for (Composition composition : compositions) {
         System.out.println("Now performing: " + composition.getName());
         conductor.playComposition(composition);
         Thread.sleep(PAUSE_LENGTH);

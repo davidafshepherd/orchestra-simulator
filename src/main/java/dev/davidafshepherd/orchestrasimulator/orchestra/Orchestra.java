@@ -17,12 +17,7 @@ public class Orchestra {
   /** Returned by {@link #sitDown} when the musician already has a seat. */
   public static final int ALREADY_SEATED = 2;
 
-  private final HashMap<Integer, Musician> seating;
-
-  /** Creates an orchestra with no seated musicians. */
-  public Orchestra() {
-    seating = new HashMap<>();
-  }
+  private final HashMap<Integer, Musician> seating = new HashMap<>();
 
   /**
    * Gives a musician the first free seat.

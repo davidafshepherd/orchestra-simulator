@@ -75,7 +75,7 @@ public class App {
   }
 
   /**
-   * Prints an error message and exits the program.
+   * Prints an error message and exits the application.
    *
    * @param message the message to print.
    */
